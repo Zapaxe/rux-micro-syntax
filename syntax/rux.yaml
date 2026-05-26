@@ -1,0 +1,47 @@
+id: rux
+filetype: rux
+
+detect:
+    filename: "\\.rux$"
+
+rules:
+    # Types (int, int8-512, uint, float, char, bool, etc.)
+    - type: "\\b(int|int[0-9]+|uint|uint[0-9]+|float|float[0-9]+|char|char[0-9]+|bool|bool[0-9]+)\\b"
+    
+    # Storage Declarations
+    - type: "\\b(let|var|const)\\b"
+    
+    # Core Keywords
+    - statement: "\\b(func|class|struct|enum|union|type)\\b"
+    
+    # Modifiers & Attributes
+    - statement: "\\b(as|async|import|export|extern|module)\\b"
+    
+    # Control Flow
+    - statement: "\\b(if|else|for|while|do|break|continue|return)\\b"
+    
+    # Constants & Literals
+    - constant: "\\b(true|false|null)\\b"
+    
+    # Numbers (Hexadecimal, Octal, Binary, and Decimal with optional type suffixes)
+    - constant: "\\b0x[0-9a-fA-F]+(_?(int|uint)[0-9]*)?\\b"
+    - constant: "\\b0o[0-7]+(_?(int|uint)[0-9]*)?\\b"
+    - constant: "\\b0b[01]+(_?(int|uint)[0-9]*)?\\b"
+    - constant: "\\b[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?(_?(int|uint|float)[0-9]*)?\\b"
+    
+    # Double-quoted Strings & Escapes
+    - constant.string:
+        start: "\""
+        end: "\""
+        skip: "\\\\."
+    
+    # Attributes / Annotations (@[...] or @Attribute)
+    - preproc: "@\\[[^\\]]*\\]"
+    - preproc: "@[A-Za-z_][A-Za-z0-9_]*"
+
+    # Comments (Block, Doc strings, and Single line)
+    - comment:
+        start: "/\\*"
+        end: "\\*/"
+    - comment: "///.*"
+    - comment: "//.*"
